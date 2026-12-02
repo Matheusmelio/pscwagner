@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151b">
+  <title>RiskMind — Teste de Percepção de Risco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="RiskMind, início">
+        <span class="brand-mark">R</span>
+        <span>Risk<span class="brand-accent">Mind</span></span>
+      </a>
+      <span class="topbar-label"><span class="status-dot"></span> EXPERIMENTO EDUCATIVO</span>
+    </header>
+
+    <main>
+      <section id="welcome-screen" class="screen welcome-screen">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PERCEPÇÃO &amp; DECISÃO</div>
+        <h1>Como você avalia uma<br><span class="text-gradient">situação de perigo?</span></h1>
+        <p class="lead">Uma experiência interativa sobre como percebemos riscos no cotidiano — e as decisões que tomamos diante deles.</p>
+        <div class="intro-card">
+          <div class="intro-icon" aria-hidden="true">◎</div>
+          <p>Este experimento busca compreender como identificamos situações potencialmente perigosas no cotidiano. Você será apresentado a diferentes cenários e deverá avaliar o nível de risco, escolher uma decisão e justificar seu raciocínio. Ao final, uma Inteligência Artificial analisará suas respostas e apresentará uma explicação educativa.</p>
+        </div>
+        <div class="welcome-details">
+          <div><span class="detail-icon">◷</span><span><strong>5 cenários</strong><small>aprox. 3 minutos</small></span></div>
+          <div><span class="detail-icon orange">◇</span><span><strong>Sem respostas certas</strong><small>reflita sobre cada situação</small></span></div>
+        </div>
+        <button id="start-button" class="button button-primary">Iniciar experimento <span aria-hidden="true">→</span></button>
+        <p class="disclaimer">Este teste não é uma avaliação psicológica profissional e não fornece diagnósticos.</p>
+      </section>
+
+      <section id="quiz-screen" class="screen quiz-screen" hidden>
+        <div class="quiz-top">
+          <div class="eyebrow"><span class="eyebrow-line"></span> EXPERIMENTO <span class="slash">/</span> CENÁRIO <span id="scenario-index-label">01</span></div>
+          <span id="progress-label" class="progress-label">01 <span>/</span> 05</span>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        <article class="scenario-card">
+          <div class="scenario-heading">
+            <span id="scenario-number" class="scenario-number">01</span>
+            <span id="scenario-title" class="scenario-category"></span>
+          </div>
+          <h1 id="scenario-heading" class="scenario-title"></h1>
+          <p id="scenario-description" class="scenario-description"></p>
+        </article>
+        <form id="answer-form">
+          <fieldset class="risk-fieldset">
+            <legend>Qual nível de risco você identifica?</legend>
+            <div id="risk-options" class="risk-options"></div>
+          </fieldset>
+          <label class="justification-label" for="justification">O que levou você a essa avaliação?</label>
+          <textarea id="justification" rows="3" maxlength="1200" placeholder="Descreva brevemente seu raciocínio..." required></textarea>
+          <div class="form-footer">
+            <span id="form-error" class="inline-error" role="alert"></span>
+            <button id="next-button" class="button button-primary" type="submit">Próximo cenário <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="loading-screen" class="screen loading-screen" hidden aria-live="polite">
+        <div class="loader"></div>
+        <div class="eyebrow">ANÁLISE EM ANDAMENTO</div>
+        <h1>Organizando suas<br><span class="text-gradient">reflexões.</span></h1>
+        <p class="lead">A inteligência artificial está analisando suas respostas. Isso pode levar alguns instantes.</p>
+      </section>
+
+      <section id="error-screen" class="screen error-screen" hidden aria-live="assertive">
+        <div class="error-symbol">!</div>
+        <div class="eyebrow">NÃO FOI POSSÍVEL CONCLUIR</div>
+        <h1>A análise não<br><span class="text-gradient">foi gerada.</span></h1>
+        <p id="error-message" class="lead"></p>
+        <button id="retry-button" class="button button-primary">Tentar novamente <span aria-hidden="true">↻</span></button>
+        <button id="back-button" class="button button-quiet">Voltar às respostas</button>
+      </section>
+
+      <section id="results-screen" class="screen results-screen" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> SEU EXPERIMENTO <span class="slash">/</span> RESULTADO</div>
+        <h1>Uma nova perspectiva<br><span class="text-gradient">sobre os riscos.</span></h1>
+        <p id="overall-analysis" class="overall-analysis"></p>
+        <h2 class="results-heading">Análise por cenário</h2>
+        <div id="scenario-results" class="scenario-results"></div>
+        <div class="results-actions">
+          <button id="restart-button" class="button button-primary">Refazer experimento <span aria-hidden="true">↻</span></button>
+        </div>
+        <p class="disclaimer">Esta análise é educativa e não representa uma avaliação psicológica nem um diagnóstico.</p>
+      </section>
+    </main>
+    <footer><span>RISKMIND</span><span>PERCEPÇÃO DE RISCO · EXPERIÊNCIA EDUCATIVA</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
